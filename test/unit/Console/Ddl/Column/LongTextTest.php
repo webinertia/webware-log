@@ -20,7 +20,9 @@ final class LongTextTest extends TestCase
     #[Test]
     public function rendersAsLongtext(): void
     {
-        $table = new CreateTable(table: 'probe');
+        $table = new CreateTable(
+            table: 'probe',
+        );
         $table->addColumn(new LongText(
             name    : 'message',
             nullable: false,

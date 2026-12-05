@@ -60,7 +60,9 @@ class MonologMiddleware implements MiddlewareInterface
                 $extra         = $record->extra;
                 $extra[$field] = $identity;
 
-                return $record->with(extra: $extra);
+                return $record->with(
+                    extra: $extra,
+                );
             });
         }
 

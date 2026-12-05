@@ -44,7 +44,7 @@ count = 1
 
 [[issues]]
 file = "src/Container/LogFactory.php"
-code = "impossible-condition"
+code = "docblock-type-contradiction"
 message = "Redundant ternary operator: condition is always falsy."
 count = 1
 
@@ -56,7 +56,7 @@ count = 1
 
 [[issues]]
 file = "src/Container/LogFactory.php"
-code = "redundant-null-coalesce"
+code = "redundant-condition-given-docblock-type"
 message = "Redundant null coalesce: left-hand side can never be `null` or undefined."
 count = 2
 
@@ -86,7 +86,7 @@ count = 1
 
 [[issues]]
 file = "src/Handler/PhpDbHandlerFactory.php"
-code = "impossible-condition"
+code = "docblock-type-contradiction"
 message = "Redundant ternary operator: condition is always falsy."
 count = 1
 
