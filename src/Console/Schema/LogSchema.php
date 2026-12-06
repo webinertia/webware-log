@@ -38,18 +38,24 @@ final class LogSchema
 {
     public function dropTable(string $table): DropTable
     {
-        return new DropTable(table: $table)->ifExists();
+        return new DropTable(
+            table: $table,
+        )->ifExists();
     }
 
     public function logTable(string $table): CreateTable
     {
-        $createTable = new CreateTable(table: $table)->ifNotExists();
+        $createTable = new CreateTable(
+            table: $table,
+        )->ifNotExists();
 
         $createTable->addColumn(
             new Integer(
                 name    : 'id',
                 nullable: false,
-            )->setOptions(options: ['unsigned' => true, 'autoincrement' => true]),
+            )->setOptions(
+                options: ['unsigned' => true, 'autoincrement' => true],
+            ),
         );
         $createTable->addColumn(new Char(
             name    : 'uuid',
@@ -81,7 +87,9 @@ final class LogSchema
             new Integer(
                 name    : 'time',
                 nullable: false,
-            )->setOptions(options: ['unsigned' => true]),
+            )->setOptions(
+                options: ['unsigned' => true],
+            ),
         );
         $createTable->addColumn(new LongText(
             name    : 'context',
@@ -89,7 +97,9 @@ final class LogSchema
             default : null,
         ));
 
-        $createTable->addConstraint(new PrimaryKey(columns: 'id'));
+        $createTable->addConstraint(new PrimaryKey(
+            columns: 'id',
+        ));
         $createTable->addConstraint(new UniqueKey(
             columns: 'uuid',
             name   : 'uuid',
@@ -99,11 +109,19 @@ final class LogSchema
             name   : 'ChannelIndex',
         ));
 
-        $createTable->setOptions(options: [
-            'engine'          => new Literal(literal: 'InnoDB'),
-            'default charset' => new Literal(literal: 'utf8mb4'),
-            'collate'         => new Literal(literal: 'utf8mb4_0900_ai_ci'),
-        ]);
+        $createTable->setOptions(
+            options: [
+                'engine'          => new Literal(
+                    literal: 'InnoDB',
+                ),
+                'default charset' => new Literal(
+                    literal: 'utf8mb4',
+                ),
+                'collate'         => new Literal(
+                    literal: 'utf8mb4_0900_ai_ci',
+                ),
+            ],
+        );
 
         return $createTable;
     }

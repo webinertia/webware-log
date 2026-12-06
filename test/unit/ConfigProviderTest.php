@@ -31,10 +31,13 @@ use Webware\Log\Handler\PhpDbHandler;
 use Webware\Log\Listener\Psr3LogPsr14Listener;
 use Webware\Log\LogChannel;
 
+use function realpath;
+
 #[CoversClass(ConfigProvider::class)]
 #[CoversMethod(ConfigProvider::class, '__invoke')]
 #[CoversMethod(ConfigProvider::class, 'getConfigDefaults')]
 #[CoversMethod(ConfigProvider::class, 'getListeners')]
+#[CoversMethod(ConfigProvider::class, 'getTemplates')]
 #[CoversMethod(ConfigProvider::class, 'getDependencies')]
 final class ConfigProviderTest extends TestCase
 {
@@ -153,8 +156,7 @@ final class ConfigProviderTest extends TestCase
     {
         $listeners = $this->provider->getListeners();
 
-        $this->assertArrayHasKey('priority', $listeners[LogEvent::class][0]);
-        $this->assertIsInt($listeners[LogEvent::class][0]['priority']);
+        $this->assertSame(1, $listeners[LogEvent::class][0]['priority']);
     }
 
     /**
@@ -167,6 +169,20 @@ final class ConfigProviderTest extends TestCase
 
         $this->assertArrayHasKey(LogEvent::class, $listeners);
         $this->assertSame(Psr3LogPsr14Listener::class, $listeners[LogEvent::class][0]['listener']);
+    }
+
+    /**
+     * @throws \PHPUnit\Exception
+     */
+    #[Test]
+    public function getTemplatesMapsTheLogNamespaceToTheTemplatesDirectory(): void
+    {
+        $templates = $this->provider->getTemplates();
+
+        $path = $templates['paths']['log'][0] ?? null;
+
+        $this->assertIsString($path);
+        $this->assertSame(realpath(__DIR__ . '/../../templates'), realpath($path));
     }
 
     /**
