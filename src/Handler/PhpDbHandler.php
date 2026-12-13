@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Webware\Log\Handler;
 
+use JsonException;
 use Monolog\Handler\AbstractProcessingHandler;
 use Monolog\LogRecord;
 use Override;
@@ -51,6 +52,7 @@ final class PhpDbHandler extends AbstractProcessingHandler
 
     /**
      * @throws ExceptionInterface
+     * @throws JsonException
      */
     #[Override]
     protected function write(LogRecord $record): void
